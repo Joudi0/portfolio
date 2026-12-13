@@ -17,33 +17,33 @@ export function openHireMeModal(): void {
     <div style="margin-bottom: 0.75rem;">
       <span class="status-pill">
         <span class="status-dot"></span>
-        GOLDEN VISA HOLDER &bull; OPEN TO PARTNERSHIPS
+        UAE Golden Visa &middot; Open to partnerships
       </span>
     </div>
-    <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Hire Me / Book a Call</h3>
+    <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Book a consultation</h3>
     <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.25rem;">
-      Share your company and project details below to book a discovery call or start partnership scoping.
+      Share your organization and project context to schedule a discovery call or begin partnership scoping.
     </p>
 
     <form id="hire-form" style="display: flex; flex-direction: column; gap: 1rem;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
         <div class="form-group">
-          <label for="hire-company">Company / Organization Name <span style="color: var(--accent-pink);">*</span></label>
+          <label for="hire-company">Company / Organization Name <span class="required">*</span></label>
           <input type="text" id="hire-company" placeholder="e.g. Acme Tech Solutions" required />
         </div>
         <div class="form-group">
-          <label for="hire-title">Your Role / Project <span style="color: var(--accent-pink);">*</span></label>
+          <label for="hire-title">Your Role / Project <span class="required">*</span></label>
           <input type="text" id="hire-title" placeholder="e.g. CTO · New SaaS platform" required />
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
         <div class="form-group">
-          <label for="hire-datetime">Proposed Call Date &amp; Time <span style="color: var(--accent-pink);">*</span></label>
+          <label for="hire-datetime">Proposed Call Date &amp; Time <span class="required">*</span></label>
           <input type="datetime-local" id="hire-datetime" required />
         </div>
         <div class="form-group">
-          <label for="hire-contact-method">Preferred Contact Method <span style="color: var(--accent-pink);">*</span></label>
+          <label for="hire-contact-method">Preferred Contact Method <span class="required">*</span></label>
           <select id="hire-contact-method">
             <option value="whatsapp" selected>WhatsApp / Mobile phone</option>
             <option value="email">Email address</option>
@@ -52,9 +52,9 @@ export function openHireMeModal(): void {
       </div>
 
       <div class="form-group">
-        <label id="hire-contact-label" for="hire-email">Phone Number / WhatsApp <span style="color: var(--accent-pink);">*</span></label>
+        <label id="hire-contact-label" for="hire-email">Phone Number / WhatsApp <span class="required">*</span></label>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <select id="hire-country-code" style="background: var(--bg-main); border: 1px solid var(--border-muted); color: var(--text-primary); padding: 0.65rem 0.5rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; width: 135px;" aria-label="Country Dialing Code">
+          <select id="hire-country-code" style="background: var(--bg-main); border: 1px solid var(--border-muted); color: var(--text-primary); padding: 0.65rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.875rem; width: 135px;" aria-label="Country Dialing Code">
             ${renderCountryOptions('+971')}
           </select>
           <input type="text" id="hire-email" placeholder="e.g. 0554276817 or 0501234567" required style="flex: 1;" />
@@ -82,7 +82,7 @@ export function openHireMeModal(): void {
       <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
         <button type="button" class="btn btn-secondary btn-sm" id="hire-cancel-btn">Cancel</button>
         <button type="submit" class="btn btn-primary btn-sm">
-          <span>Book the Call</span>
+          <span>Request consultation</span>
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -126,8 +126,8 @@ export function openHireMeModal(): void {
       }
       if (labelEl) {
         labelEl.innerHTML = isWhatsapp 
-          ? 'Phone Number / WhatsApp <span style="color: var(--accent-pink);">*</span>'
-          : 'Email Address <span style="color: var(--accent-pink);">*</span>';
+          ? 'Phone Number / WhatsApp <span class="required">*</span>'
+          : 'Email Address <span class="required">*</span>';
       }
     });
   }
@@ -177,7 +177,7 @@ export function openHireMeModal(): void {
       const emailSubject = `Partnership Call Request: ${company} (${title})`;
       const messageBody = `Hello Joudi,
 
-We would like to book a call to discuss a partnership:
+We would like to schedule a consultation to discuss a partnership:
 
 Company: ${company}
 Role / Project: ${title}
@@ -196,7 +196,7 @@ ${notes || 'No additional notes provided.'}`;
       let actionButtonsHtml = '';
       if (isPhoneMode) {
         actionButtonsHtml = `
-          <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pink">
+          <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <i data-lucide="message-circle"></i> Send via WhatsApp (${contactInfo.formatted})
           </a>
         `;
@@ -215,7 +215,7 @@ ${notes || 'No additional notes provided.'}`;
       if (hireStatus) {
         hireStatus.className = 'form-status success';
         hireStatus.innerHTML = `
-          <div style="padding: 1rem; background: var(--accent-pink-glow); border: 1px solid var(--accent-pink-border); border-radius: var(--radius-md); text-align: left; margin-top: 0.5rem;">
+          <div style="padding: 1rem; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md); text-align: left; margin-top: 0.5rem;">
             <p style="margin-bottom: 0.4rem; font-weight: 700; color: var(--text-primary); font-size: 1rem;">✓ Call request created!</p>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.85rem; line-height: 1.4;">
               ${isPhoneMode ? 'Click below to launch WhatsApp and send your request:' : 'Click below to send your request via Email:'}

@@ -5,28 +5,28 @@ import { formatContactValue, renderCountryOptions, validateContactInput } from '
 export const SERVICES_LIST: Record<string, { id: string; title: string; subtitle: string }> = {
   backend_api: {
     id: 'backend_api',
-    title: 'Backend API Architecture (.NET 10)',
-    subtitle: 'High-performance C# .NET REST APIs, Clean N-Tier, Microservices & JWT Authentication'
+    title: 'Backend Architecture (.NET 10)',
+    subtitle: 'High-performance .NET 10 REST APIs, Layered N-Tier design, JWT, refresh-token rotation & TOTP 2FA'
   },
   web_security: {
     id: 'web_security',
-    title: 'Web Security & API Audits',
-    subtitle: 'Offensive penetration testing, OWASP Top 10 auditing, IDOR patching & security reports'
+    title: 'Application Security & API Assessments',
+    subtitle: 'Offensive API testing against the OWASP API Top 10, BOLA/IDOR remediation & executive reporting'
   },
   database_tuning: {
     id: 'database_tuning',
-    title: 'Database Design & T-SQL Tuning',
-    subtitle: 'Relational schemas, Row-Level tenant isolation, ADO.NET optimization & execution plan tuning'
+    title: 'Database Architecture & Performance',
+    subtitle: 'Relational schemas, row-level tenant isolation & query tuning across PostgreSQL, SQL Server, MySQL, MariaDB and Oracle'
   },
   fullstack_app: {
     id: 'fullstack_app',
-    title: 'Full-Stack Web Application Development',
-    subtitle: 'End-to-end web applications with modern frontend, secure C# backend & optimized database'
+    title: 'Secure SaaS Platform Delivery',
+    subtitle: 'End-to-end platforms (schema, backend, frontend, deployment) with security engineered in from day one'
   },
   consultation: {
     id: 'consultation',
-    title: 'Technical Consultation & Code Review',
-    subtitle: 'One-on-one architecture review, database optimization advice & security consulting'
+    title: 'Architecture & Security Advisory',
+    subtitle: 'Architecture reviews, AI integration for regulated data & security posture assessments'
   }
 };
 
@@ -51,22 +51,22 @@ export function openServiceModal(serviceId: string): void {
     <div style="margin-bottom: 0.75rem;">
       <span class="status-pill">
         <span class="status-dot"></span>
-        DIRECT SERVICE REQUEST
+        Engagement request
       </span>
     </div>
-    <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Request Service: ${escapeHtml(service.title)}</h3>
-    <p style="color: var(--accent-pink); font-family: var(--font-mono); font-size: 0.875rem; margin-bottom: 1.25rem;">
+    <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">${escapeHtml(service.title)}</h3>
+    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
       ${escapeHtml(service.subtitle)}
     </p>
 
     <form id="service-request-form" style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="form-group">
-        <label for="service-client-name">Your Name <span style="color: var(--accent-pink);">*</span></label>
+        <label for="service-client-name">Your Name <span class="required">*</span></label>
         <input type="text" id="service-client-name" placeholder="e.g. Ahmad Al-Mansoori" required />
       </div>
 
       <div class="form-group">
-        <label for="service-contact-method">Preferred Contact Method <span style="color: var(--accent-pink);">*</span></label>
+        <label for="service-contact-method">Preferred Contact Method <span class="required">*</span></label>
         <select id="service-contact-method" style="margin-bottom: 0.5rem;">
           <option value="whatsapp" selected>WhatsApp / Mobile phone</option>
           <option value="email">Email address</option>
@@ -74,9 +74,9 @@ export function openServiceModal(serviceId: string): void {
       </div>
 
       <div class="form-group">
-        <label id="service-contact-label" for="service-contact-info">Phone Number / WhatsApp <span style="color: var(--accent-pink);">*</span></label>
+        <label id="service-contact-label" for="service-contact-info">Phone Number / WhatsApp <span class="required">*</span></label>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <select id="service-country-code" style="background: var(--bg-main); border: 1px solid var(--border-muted); color: var(--text-primary); padding: 0.65rem 0.5rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; width: 135px;" aria-label="Country Dialing Code">
+          <select id="service-country-code" style="background: var(--bg-main); border: 1px solid var(--border-muted); color: var(--text-primary); padding: 0.65rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.875rem; width: 135px;" aria-label="Country Dialing Code">
             ${renderCountryOptions('+971')}
           </select>
           <input type="text" id="service-contact-info" placeholder="e.g. 0554276817 or 0501234567" required style="flex: 1;" />
@@ -101,7 +101,7 @@ export function openServiceModal(serviceId: string): void {
 
       <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
         <button type="button" class="btn btn-secondary btn-sm" id="service-cancel-btn">Cancel</button>
-        <button type="submit" class="btn btn-pink btn-sm" style="font-weight: 700;">
+        <button type="submit" class="btn btn-primary btn-sm">
           <span>Submit Service Request</span>
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -146,8 +146,8 @@ export function openServiceModal(serviceId: string): void {
       }
       if (labelEl) {
         labelEl.innerHTML = isWhatsapp 
-          ? 'Phone Number / WhatsApp <span style="color: var(--accent-pink);">*</span>'
-          : 'Email Address <span style="color: var(--accent-pink);">*</span>';
+          ? 'Phone Number / WhatsApp <span class="required">*</span>'
+          : 'Email Address <span class="required">*</span>';
       }
     });
   }
@@ -212,7 +212,7 @@ ${details || 'No additional details provided.'}`;
       let actionButtonsHtml = '';
       if (isPhoneMode) {
         actionButtonsHtml = `
-          <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pink">
+          <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <i data-lucide="message-circle"></i> Send via WhatsApp (${contactInfo.formatted})
           </a>
         `;
@@ -231,7 +231,7 @@ ${details || 'No additional details provided.'}`;
       if (statusEl) {
         statusEl.className = 'form-status success';
         statusEl.innerHTML = `
-          <div style="padding: 1rem; background: var(--accent-pink-glow); border: 1px solid var(--accent-pink-border); border-radius: var(--radius-md); text-align: left; margin-top: 0.5rem;">
+          <div style="padding: 1rem; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md); text-align: left; margin-top: 0.5rem;">
             <p style="margin-bottom: 0.4rem; font-weight: 700; color: var(--text-primary); font-size: 1rem;">✓ Service request created!</p>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.85rem; line-height: 1.4;">
               ${isPhoneMode ? 'Click below to launch WhatsApp and send your request:' : 'Click below to dispatch your request via Email:'}

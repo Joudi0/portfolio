@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 8. Setup Hire Me Header, Hero & Sidebar Profile Modal Listeners
+  // 8. Consultation CTAs (mobile header, hero, sidebar profile) open the booking modal
   ['hire-me-header-btn', 'hire-me-hero-btn', 'hire-me-sidebar-btn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', () => openHireMeModal());
   });

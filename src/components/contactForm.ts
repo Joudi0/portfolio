@@ -33,8 +33,8 @@ export function setupContactForm(): void {
         }
         if (labelEl) {
           labelEl.innerHTML = isWhatsapp 
-            ? 'Phone Number / WhatsApp <span style="color: var(--accent-pink);">*</span>'
-            : 'Email Address <span style="color: var(--accent-pink);">*</span>';
+            ? 'Phone Number / WhatsApp <span class="required">*</span>'
+            : 'Email Address <span class="required">*</span>';
         }
         if (hintEl) {
           hintEl.style.display = isWhatsapp ? 'block' : 'none';
@@ -103,7 +103,7 @@ ${message}`;
         let actionButtonsHtml = '';
         if (isPhoneMode) {
           actionButtonsHtml = `
-            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pink">
+            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <i data-lucide="message-circle"></i> Send via WhatsApp (${contactInfo.formatted})
             </a>
           `;
@@ -119,7 +119,7 @@ ${message}`;
         }
 
         formStatus.innerHTML = `
-          <div style="padding: 1rem; background: var(--accent-pink-glow); border: 1px solid var(--accent-pink-border); border-radius: var(--radius-md); margin-top: 0.75rem;">
+          <div style="padding: 1rem; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md); margin-top: 0.75rem;">
             <p style="margin-bottom: 0.4rem; font-weight: 700; color: var(--text-primary); font-size: 1rem;">✓ Message ready to dispatch!</p>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.85rem; line-height: 1.4;">
               ${isPhoneMode ? 'Click below to launch WhatsApp and send your message:' : 'Click below to dispatch your message via Email:'}
