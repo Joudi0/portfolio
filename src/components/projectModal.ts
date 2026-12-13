@@ -22,27 +22,27 @@ export function openProjectModal(projectId: string): void {
     </button>
     <div style="margin-bottom: 1rem;">
       <span class="status-pill">Architectural Deep Dive</span>
-      ${project.isPrivate ? '<span class="badge" style="margin-left: 0.5rem; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">Proprietary / Closed Source</span>' : ''}
+      ${project.isPrivate ? '<span class="badge" style="margin-left: 0.5rem;">Proprietary &middot; Closed source</span>' : ''}
     </div>
     <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">${escapeHtml(project.title)}</h3>
-    <p style="color: var(--accent-pink); font-family: var(--font-mono); font-size: 0.875rem; margin-bottom: 0.5rem;">
+    <p style="color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem;">
       ${escapeHtml(project.subtitle)}
     </p>
     ${project.role || project.published ? `
       <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
         ${project.role ? `<strong style="color: var(--text-primary);">Role:</strong> ${escapeHtml(project.role)}` : ''}
         ${project.role && project.published ? ' · ' : ''}
-        ${project.published ? `<strong style="color: var(--text-primary);">Published:</strong> ${escapeHtml(project.published)}` : ''}
+        ${project.published ? `<strong style="color: var(--text-primary);">Timeline:</strong> ${escapeHtml(project.published)}` : ''}
       </p>
     ` : '<div style="margin-bottom: 1.25rem;"></div>'}
     
     <div style="margin-bottom: 1.25rem;">
-      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">System Architecture &amp; Design Pattern</h4>
+      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">System architecture</h4>
       <p style="font-size: 0.925rem; color: var(--text-secondary); margin-bottom: 0.75rem;">${escapeHtml(project.architecture)}</p>
       
       ${project.designPatterns && project.designPatterns.length > 0 ? `
         <div style="margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          <strong style="color: var(--text-primary); font-size: 0.875rem;">Design Patterns Implemented:</strong>
+          <strong style="color: var(--text-primary); font-size: 0.875rem;">Design patterns</strong>
           <ul style="list-style-type: none; padding-left: 0; margin-top: 0.25rem;">
             ${project.designPatterns.map(dp => `<li style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;">${escapeHtml(dp)}</li>`).join('')}
           </ul>
@@ -51,7 +51,7 @@ export function openProjectModal(projectId: string): void {
 
       ${project.dbSupport && project.dbSupport.length > 0 ? `
         <div style="margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          <strong style="color: var(--text-primary); font-size: 0.875rem;">Supported Database Engines:</strong>
+          <strong style="color: var(--text-primary); font-size: 0.875rem;">Supported database engines</strong>
           <ul style="list-style-type: none; padding-left: 0; margin-top: 0.25rem;">
             ${project.dbSupport.map(db => `<li style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;">${escapeHtml(db)}</li>`).join('')}
           </ul>
@@ -61,10 +61,10 @@ export function openProjectModal(projectId: string): void {
 
     ${project.classArchitecture && project.classArchitecture.length > 0 ? `
       <div style="margin-bottom: 1.25rem;">
-        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Class Architecture (20+ Modular Classes)</h4>
+        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Component architecture</h4>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.4rem;">
           ${project.classArchitecture.map(cls => `
-            <div style="background: var(--bg-tertiary); padding: 0.4rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary);">
+            <div style="background: var(--bg-tertiary); padding: 0.4rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.82rem; color: var(--text-secondary);">
               <i data-lucide="cpu"></i> ${escapeHtml(cls)}
             </div>
           `).join('')}
@@ -74,18 +74,18 @@ export function openProjectModal(projectId: string): void {
 
     ${project.solutionStructure ? `
       <div style="margin-bottom: 1.25rem;">
-        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Generated .NET 10 Solution Structure (.slnx)</h4>
+        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Generated .NET 10 solution structure (.slnx)</h4>
         <pre class="code-block" style="font-size: 0.8rem;"><code>${escapeHtml(project.solutionStructure)}</code></pre>
       </div>
     ` : ''}
     
     <div style="margin-bottom: 1.25rem;">
-      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Production C# / SQL Implementation Snippet</h4>
+      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Implementation excerpt</h4>
       <pre class="code-block"><code>${escapeHtml(project.codeSnippet)}</code></pre>
     </div>
     
     <div style="margin-bottom: 1.25rem;">
-      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Key Engineering Accomplishments</h4>
+      <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Key outcomes</h4>
       <ul style="list-style-type: disc; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.925rem;">
         ${project.highlights.map(h => `<li style="margin-bottom: 0.4rem;">${escapeHtml(h)}</li>`).join('')}
       </ul>
@@ -102,7 +102,7 @@ export function openProjectModal(projectId: string): void {
 
     ${project.moreBy && project.moreBy.length > 0 ? `
       <div style="margin-bottom: 1.25rem;">
-        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">More by Joudi Adeeb</h4>
+        <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Related work</h4>
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
           ${project.moreBy.map(related => `
             <button type="button" class="btn btn-outline btn-sm" data-related-project-id="${escapeHtml(related.id)}">
@@ -113,8 +113,8 @@ export function openProjectModal(projectId: string): void {
       </div>
     ` : ''}
     
-    <div style="background-color: var(--accent-pink-glow); border: 1px solid var(--accent-pink-border); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
-      <strong style="color: var(--accent-pink); font-size: 0.875rem; display: block; margin-bottom: 0.25rem;"><i data-lucide="shield-check"></i> Security Audit Guarantee:</strong>
+    <div style="background-color: var(--accent-soft); border: 1px solid var(--accent-border); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+      <strong style="color: var(--accent); font-size: 0.875rem; display: block; margin-bottom: 0.25rem;"><i data-lucide="shield-check"></i> Security posture</strong>
       <span style="font-size: 0.875rem; color: var(--text-secondary);">${escapeHtml(project.securityNote)}</span>
     </div>
     
@@ -122,7 +122,7 @@ export function openProjectModal(projectId: string): void {
       ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${escapeHtml(liveLabel)}</a>` : ''}
       ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escapeHtml(repoLabel)}</a>` : ''}
       ${project.desktopRepoUrl ? `<a href="${project.desktopRepoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Desktop WinForms Repo ↗</a>` : ''}
-      <button class="btn btn-secondary btn-sm" id="modal-close-window-btn">Close Window</button>
+      <button class="btn btn-secondary btn-sm" id="modal-close-window-btn">Close</button>
     </div>
   `;
   

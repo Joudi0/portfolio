@@ -6,7 +6,7 @@ export const PROJECTS_DATA: Record<string, ProjectDetails> = {
     subtitle: "Full-Stack & SaaS Architect · C# / .NET 10 / PostgreSQL",
     role: "Full-Stack & SaaS Architect",
     architecture:
-      "FacilityFlux is a multi-tenant B2B SaaS for residential towers to manage access, amenities, and resident/employee operations.",
+      "FacilityFlux is a multi-tenant B2B SaaS for residential towers to manage access, amenities, and resident/employee operations. Generated with ReshkoEngine as a Layered N-Tier .NET 10 solution (DAL · BLL · Web API · Shared) on PostgreSQL.",
     codeSnippet: `// Multi-tenant RLS via JWT TenantID claims
 public async Task<IEnumerable<AmenityBookingDto>> GetBookingsAsync()
 {
@@ -23,16 +23,16 @@ public async Task<IEnumerable<AmenityBookingDto>> GetBookingsAsync()
 }`,
     highlights: [
       "Multi-tenant Row-Level Security (RLS) via JWT TenantID claims",
-      "High-performance .NET 10 Web API + native PostgreSQL (PL/pgSQL)",
+      "Layered N-Tier .NET 10 Web API + native PostgreSQL (PL/pgSQL)",
       "Zero-trust ownership rules, rate limiting, and audit logging",
       "Built and deployed end-to-end in under 48 hours using ReshkoEngine"
     ],
-    skills: ["C#", ".NET Core", "PostgreSQL", "RESTful API", "SaaS Development"],
+    skills: ["C#", ".NET 10", "PostgreSQL", "RESTful API", "SaaS Development"],
     published: "Sep 16, 2026",
     moreBy: [
-      { id: "dvld", title: "DVLD: Enterprise Full-Stack Web Platform (.NET 10 & React)" },
-      { id: "reshko", title: "ReshkoEngine v1.0.0 — Autonomous .NET 10 Architecture & Code Compiler" },
-      { id: "crm", title: "Multi-Tenant Real Estate CRM" }
+      { id: "reshko", title: "ReshkoEngine" },
+      { id: "theraassure", title: "TheraAssure" },
+      { id: "dvld", title: "DVLD Licensing Platform" }
     ],
     securityNote:
       "Zero-trust ownership rules, JWT TenantID claims, rate limiting, and audit logging protect multi-tenant residential operations.",
@@ -40,11 +40,11 @@ public async Task<IEnumerable<AmenityBookingDto>> GetBookingsAsync()
     liveUrlLabel: "Live Demo ↗"
   },
   dvld: {
-    title: "DVLD: Enterprise Full-Stack Web Platform (.NET 10 & React)",
+    title: "DVLD: Licensing Platform (.NET 10 & React)",
     subtitle: "Full-Stack Architect & .NET Engineer · React / ASP.NET Core / MS SQL Server",
     role: "Full-Stack Architect & .NET Engineer",
     architecture:
-      "Production-grade licensing platform (Live demo: dvld.joudi.dev). Frontend: React, TypeScript & Tailwind CSS with dynamic data grids and server-side filtering. Backend: ASP.NET Core (.NET 10) 4-Tier Clean Architecture scaffolded via ReshkoEngine. Database: MS SQL Server with 121+ parameterized Stored Procedures & ADO.NET; batch-loading to eliminate N+1 queries.",
+      "Production-grade licensing platform (Live demo: dvld.joudi.dev). Frontend: React, TypeScript & Tailwind CSS with dynamic data grids and server-side filtering. Backend: ASP.NET Core (.NET 10) Layered N-Tier solution (DAL · BLL · Web API · Shared) generated with ReshkoEngine. Database: MS SQL Server with 121+ parameterized Stored Procedures & ADO.NET; batch-loading to eliminate N+1 queries.",
     codeSnippet: `// ASP.NET Core Rate Limiter & IDOR Mitigation Endpoint Policy
 [Authorize]
 [HttpGet("drivers/{driverId}/licenses")]
@@ -66,16 +66,16 @@ public async Task<IActionResult> GetDriverLicenses(int driverId, [FromHeader(Nam
 }`,
     highlights: [
       "Frontend: React, TypeScript & Tailwind CSS with dynamic data grids and server-side filtering",
-      "Backend: ASP.NET Core (.NET 10) 4-Tier Clean Architecture scaffolded via ReshkoEngine",
+      "Backend: ASP.NET Core (.NET 10) Layered N-Tier solution (DAL · BLL · Web API · Shared) generated with ReshkoEngine",
       "Database: MS SQL Server with 121+ parameterized Stored Procedures & ADO.NET; batch-loading to eliminate N+1 queries",
       "Security & Telemetry: RBAC, dual-token JWT auth, IDOR mitigations, and automated in-database error logging"
     ],
     skills: ["Full-Stack Development", "ASP.NET", "React", "Microsoft SQL Server", "C#"],
     published: "Aug 29, 2026",
     moreBy: [
+      { id: "reshko", title: "ReshkoEngine" },
       { id: "facilityflux", title: "FacilityFlux" },
-      { id: "reshko", title: "ReshkoEngine v1.0.0" },
-      { id: "dvld-desktop", title: "Full DVLD Desktop" }
+      { id: "dvld-desktop", title: "DVLD Desktop (WinForms)" }
     ],
     securityNote:
       "RBAC, dual-token JWT auth, IDOR mitigations, and automated in-database error logging harden the licensing platform.",
@@ -85,83 +85,135 @@ public async Task<IActionResult> GetDriverLicenses(int driverId, [FromHeader(Nam
     repoUrlLabel: "Backend GitHub Repo ↗"
   },
   reshko: {
-    title: "ReshkoEngine v1.0.0 — Autonomous .NET 10 Architecture & Code Compiler",
-    subtitle: "Lead Software Architect & Inventor · C# 13 / .NET 10 · 12,000+ Lines",
-    role: "Lead Software Architect & Inventor",
+    title: "ReshkoEngine — Deterministic .NET 10 Backend Compiler",
+    subtitle: "Creator & Core Backend Engineer · C# / .NET 10 · 77,000 lines · UAE Patent Pending P2026-04176",
+    role: "Creator & Core Backend Engineer",
     architecture:
-      "A custom .NET 10 architecture compiler that generates enterprise-grade backends in seconds. ReshkoEngine is a proprietary 12,000+ line C# compilation engine that transforms DB schemas into production-ready ASP.NET Core Clean Architecture backends in seconds. Emits C# WebAPI, TS clients, and Docker CI/CD pipelines.",
-    codeSnippet: `// ReshkoEngine Multi-Database Generator Factory Pattern (Strategy Pattern Dispatcher)
-public class DatabaseGeneratorFactory
-{
-    public static IDatabaseGenerator CreateGenerator(DatabaseType dbType, string connectionString)
-    {
-        return dbType switch
-        {
-            DatabaseType.SqlServer => new MssqlDatabaseGenerator(connectionString),
-            DatabaseType.MySql     => new MysqlDatabaseGenerator(connectionString),
-            DatabaseType.Postgres  => new PostgresDatabaseGenerator(connectionString),
-            _ => throw new NotSupportedException($"Database provider '{dbType}' is not supported by ReshkoEngine.")
-        };
-    }
-}
+      "ReshkoEngine is a proprietary 77,000-line deterministic compiler that turns a live database schema (or a natural-language prompt) into a production-ready Layered N-Tier .NET 10 solution: DAL, BLL, Web API and Shared projects. A constrained AI planner (RAMP) assists only at the authoring stage by proposing a plan that is validated before use; compilation itself is zero-AI and deterministic. A typical run emits 50K+ lines of code in seconds with zero compiler warnings.",
+    codeSnippet: `-- Excerpt of generated output (sample schema: projects -> invoices).
+-- Composite foreign key: an invoice can only reference a project owned
+-- by the same tenant. PostgreSQL enforces the boundary, not app code.
+ALTER TABLE projects
+    ADD CONSTRAINT uq_projects_tenant_id UNIQUE (tenant_id, id);
 
-// 20+ Modular Classes in Architecture:
-// Program.cs, HelperFuncs, AuthInfrastructureGeneratorHelper, DatabaseMetadataHelper,
-// NamingHelper, SolutionGeneratorHelper, TypeMapperHelper, DatabaseGeneratorFactory,
-// IDatabaseGenerator, MssqlDatabaseGenerator, MysqlDatabaseGenerator, PostgresDatabaseGenerator,
-// SharedVars, clsBLL, ControllerGenerator, DtoGenerator, GenerationMemory,
-// GenerationMemoryHelper, InputRecorder, clsPresentation`,
+ALTER TABLE invoices
+    ADD CONSTRAINT fk_invoices_project_same_tenant
+    FOREIGN KEY (tenant_id, project_id) REFERENCES projects (tenant_id, id);
+
+// Generated data access (.NET 10 + Npgsql): the caller's tenant is part of
+// every lookup, so a guessed id from another tenant returns nothing.
+await using var cmd = dataSource.CreateCommand(
+    "SELECT id, project_id, amount FROM invoices WHERE id = $1 AND tenant_id = $2");
+cmd.Parameters.Add(new NpgsqlParameter { Value = invoiceId });
+cmd.Parameters.Add(new NpgsqlParameter { Value = tenantId });
+
+await using var reader = await cmd.ExecuteReaderAsync(ct);
+if (!await reader.ReadAsync(ct))
+    return null; // not found or not yours: same response, no enumeration`,
     highlights: [
-      "Zero-hallucination code generation with multi-tenant RLS",
-      "Native DB compilation: SQL Server (T-SQL), PostgreSQL (PL/pgSQL), Oracle, MySQL & EF Core",
-      "Built-in security: CWE-208 timing attack defense, anti-tampering DTOs & token rotation",
-      "Emits C# WebAPI, TS clients, and Docker CI/CD pipelines"
+      "77,000-line deterministic compiler: zero AI at compile time",
+      "RAMP: constrained, AI-assisted authoring that turns a live schema or natural-language prompt into a validated build plan",
+      "Generates 50K+ LOC Layered N-Tier .NET 10 solutions (DAL · BLL · Web API · Shared) in seconds with 0 compiler warnings",
+      "Security by construction: AES-GCM field encryption with automatic column widening, composite-FK BOLA/IDOR guards and TOTP 2FA",
+      "Stripe & Paymob billing integrations and tri-state V0 migrations",
+      "Backed by UAE Patent Application P2026-04176 (filed Dec 12, 2026)"
     ],
-    skills: ["C#", ".NET Core", "PostgreSQL", "MySQL", "Microsoft SQL Server"],
-    published: "Jul 12, 2026",
+    skills: ["C#", ".NET 10", "Compiler Design", "PostgreSQL", "SQL Server", "MySQL", "MariaDB", "Oracle"],
     moreBy: [
+      { id: "theraassure", title: "TheraAssure" },
       { id: "facilityflux", title: "FacilityFlux" },
-      { id: "dvld", title: "DVLD" },
-      { id: "crm", title: "Multi-Tenant Real Estate CRM" }
+      { id: "dvld", title: "DVLD Licensing Platform" }
     ],
     dbSupport: [
-      "MS SQL Server (SqlConnection, T-SQL Stored Procs, SCOPE_IDENTITY())",
-      "MySQL (MySqlConnection, MySQL Stored Procs, LAST_INSERT_ID())",
-      "PostgreSQL (NpgsqlConnection, PL/pgSQL Functions, RETURNING)",
-      "Oracle & EF Core compilation targets"
+      "PostgreSQL (Npgsql, PL/pgSQL functions, RETURNING)",
+      "SQL Server (T-SQL stored procedures, SCOPE_IDENTITY())",
+      "MySQL (stored procedures, LAST_INSERT_ID())",
+      "MariaDB",
+      "Oracle"
     ],
     designPatterns: [
-      "Strategy Pattern: Dynamic multi-database query provider execution (IDatabaseGenerator)",
-      "Factory Pattern: DatabaseGeneratorFactory creating concrete DB providers dynamically",
-      "Facade Pattern: Unified, simplified orchestration interface for full solution scaffolding"
+      "Plan → Validate → Compile: AI output is constrained to a schema-validated plan before deterministic emission",
+      "Strategy Pattern: per-engine generators behind a single IDatabaseGenerator contract",
+      "Factory Pattern: provider selection resolved once, at the compiler boundary",
+      "Facade Pattern: one orchestration entry point for full-solution generation"
     ],
     classArchitecture: [
-      "Program.cs (Spectre.Console CLI Entry Point)",
-      "DatabaseGeneratorFactory & IDatabaseGenerator (Factory/Strategy Interfaces)",
-      "MssqlDatabaseGenerator, MysqlDatabaseGenerator, PostgresDatabaseGenerator (DB Implementations)",
-      "AuthInfrastructureGeneratorHelper & DatabaseMetadataHelper (Security & DB Schema Engine)",
-      "SolutionGeneratorHelper, NamingHelper, TypeMapperHelper (.slnx Solution Builders)",
-      "ControllerGenerator, DtoGenerator, clsBLL, clsPresentation (N-Tier Code Synthesis)",
-      "GenerationMemory, GenerationMemoryHelper, InputRecorder (Replay Memory & State Tracker)",
-      "SharedVars & HelperFuncs (Shared Core Engine Utilities)"
+      "Schema Introspection — live metadata across five database engines",
+      "RAMP Planner — constrained AI-assisted authoring → validated plan",
+      "Deterministic Core — zero-AI emission of DAL · BLL · Web API · Shared",
+      "Security Emitters — AES-GCM, composite-FK BOLA/IDOR guards, TOTP 2FA",
+      "Billing Emitters — Stripe & Paymob integrations",
+      "Migrations — tri-state V0 migrations",
+      "Solution Builder — .slnx output, 0 compiler warnings"
     ],
     solutionStructure: `MySolution/
-├── MySolution.slnx                   # Modern .NET 10 Solution File
+├── MySolution.slnx                  # .NET 10 solution file
 │
-├── DAL (Data Access Layer)          # Connection strings, ADO.NET async DB operations
-├── BLL (Business Logic Layer)       # Business logic, DTO mappings, hashing & FK composition
-├── Shared (Core Contracts & DTOs)   # Brief/Full DTOs, TenantContext, PBKDF2 Helper, enRoles
-└── WebAPI (Presentation Layer)      # Controllers, JWT TokenService, TenantMiddleware, Policies`,
+├── DAL (Data Access Layer)          # Async data access for the selected engine
+├── BLL (Business Logic Layer)       # Domain logic, DTO mapping, ownership (BOLA/IDOR) guards
+├── WebAPI (Presentation Layer)      # Controllers, JWT & TOTP 2FA, authorization policies
+└── Shared (Contracts)               # DTOs, contracts, AES-GCM & hashing helpers`,
     securityNote:
-      "Mitigates SQL Injection via Parameterized Stored Procedures and Zero-Trust input typing. Built-in CWE-208 timing attack defense, anti-tampering DTOs & token rotation. Created and owned exclusively by Joudi Adeeb. Private, Proprietary, and Confidential IP.",
+      "Generated code ships with parameterized data access, AES-GCM field-level encryption with automatic column widening, composite-FK BOLA/IDOR ownership guards and TOTP 2FA. Proprietary, closed-source IP protected by UAE Patent Application P2026-04176.",
+    isPrivate: true
+  },
+  theraassure: {
+    title: "TheraAssure — AI Clinical Supervision Platform",
+    subtitle: "Co-Founder & CTO · .NET 10 / PostgreSQL / Regulated AI · Pre-launch",
+    role: "Co-Founder & CTO",
+    published: "Sep 2026 – Present",
+    architecture:
+      "TheraAssure is a pre-launch AI clinical supervision platform for therapists in the Gulf and Europe, co-founded with a consultant psychologist. The AI layer is an isolated, swappable module (Claude, ElevenLabs, Hume) that only receives scrubbed input: names and PII are removed before any provider call. Sensitive fields are encrypted at the field level with AES-GCM, and asynchronous work runs on a PostgreSQL-backed multi-instance job pipeline.",
+    codeSnippet: `// Representative patterns (standard .NET 10 / PostgreSQL), not proprietary source.
+
+// 1. Field-level encryption with the built-in AES-GCM primitive.
+//    Stored layout: nonce (12 bytes) | tag (16 bytes) | ciphertext.
+public static byte[] EncryptField(
+    ReadOnlySpan<byte> plaintext, byte[] key, ReadOnlySpan<byte> associatedData)
+{
+    var output = new byte[12 + 16 + plaintext.Length];
+    Span<byte> nonce = output.AsSpan(0, 12);
+    Span<byte> tag = output.AsSpan(12, 16);
+    RandomNumberGenerator.Fill(nonce);
+
+    using var aes = new AesGcm(key, tagSizeInBytes: 16);
+    aes.Encrypt(nonce, plaintext, output.AsSpan(28), tag, associatedData);
+    return output;
+}
+
+-- 2. Multi-instance job pipeline: each worker claims a job exactly once.
+UPDATE jobs
+SET    status = 'running', locked_at = now()
+WHERE  id = (
+    SELECT id FROM jobs
+    WHERE  status = 'queued'
+    ORDER  BY created_at
+    LIMIT  1
+    FOR UPDATE SKIP LOCKED)
+RETURNING id, payload;`,
+    highlights: [
+      "Isolated, swappable AI module across Claude, ElevenLabs and Hume: providers change without touching clinical logic",
+      "PII and name scrubbing ahead of every third-party model call",
+      "Field-level AES-GCM encryption for sensitive clinical data",
+      "PostgreSQL-backed multi-instance job pipeline for asynchronous workloads",
+      "650+ .NET tests and 230+ SQL checks"
+    ],
+    skills: ["C#", ".NET 10", "PostgreSQL", "AES-GCM", "AI Integration", "HealthTech"],
+    moreBy: [
+      { id: "reshko", title: "ReshkoEngine" },
+      { id: "facilityflux", title: "FacilityFlux" },
+      { id: "dvld", title: "DVLD Licensing Platform" }
+    ],
+    securityNote:
+      "Designed for regulated clinical data: PII scrubbing before every AI call, field-level AES-GCM encryption, and an isolated AI boundary that keeps provider changes out of the core domain.",
     isPrivate: true
   },
   "dvld-desktop": {
-    title: "Full DVLD Desktop",
-    subtitle: ".NET Framework Developer full stack · WinForms / MS SQL Server",
-    role: ".NET Framework Developer full stack",
+    title: "DVLD Desktop (WinForms)",
+    subtitle: "Full-Stack .NET Framework Developer · WinForms / SQL Server",
+    role: "Full-Stack .NET Framework Developer",
     architecture:
-      "Full DVLD Desktop Application with mssql database more than 15 table, .NET Framework.",
+      "The original desktop DVLD application: a layered .NET Framework WinForms client over a SQL Server database of 15+ tables.",
     codeSnippet: `// WinForms desktop layered over MS SQL Server (15+ tables)
 public async Task<DataTable> LoadApplicationsAsync(string searchTerm, int page, int pageSize)
 {
@@ -189,9 +241,9 @@ public async Task<DataTable> LoadApplicationsAsync(string searchTerm, int page, 
     skills: [".NET Framework", "C#", "Microsoft SQL Server", "Database Design"],
     published: "Jul 10, 2026",
     moreBy: [
-      { id: "facilityflux", title: "FacilityFlux" },
-      { id: "dvld", title: "DVLD" },
-      { id: "reshko", title: "ReshkoEngine v1.0.0" }
+      { id: "dvld", title: "DVLD Licensing Platform" },
+      { id: "reshko", title: "ReshkoEngine" },
+      { id: "facilityflux", title: "FacilityFlux" }
     ],
     securityNote:
       "Parameterized stored procedures and layered WinForms access patterns protect licensing data on the desktop client.",
@@ -201,7 +253,7 @@ public async Task<DataTable> LoadApplicationsAsync(string searchTerm, int page, 
   crm: {
     title: "Multi-Tenant Real Estate CRM",
     subtitle: "B2B Property Management · Row-Level Security & Automated Workflows",
-    architecture: "A high-performance B2B property management system with strict row-level security and automated workflows, backed by a 25+ table relational schema with row-level tenant isolation.",
+    architecture: "A B2B property management system with strict row-level security and automated workflows, backed by a 25+ table relational schema with row-level tenant isolation.",
     codeSnippet: `-- Row-Level Isolation Token Implementation via SQL Views & Triggers
 CREATE VIEW dbo.vw_TenantTransactions AS
 SELECT 
